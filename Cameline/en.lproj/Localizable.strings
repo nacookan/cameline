@@ -1,0 +1,70 @@
+"menu.file" = "File";
+"menu.view" = "View";
+"menu.camera" = "Camera";
+"menu.microphone" = "Microphone";
+"menu.window" = "Window";
+"menu.help" = "Help";
+
+"menu.app.about" = "About Cameline";
+"menu.app.quit" = "Quit Cameline";
+"menu.file.new_window" = "New Window";
+"menu.file.close_window" = "Close";
+"menu.view.hide_device_list" = "Hide Device List";
+"menu.view.show_device_list" = "Show Device List";
+
+"common.off" = "OFF";
+"menu.camera.slot" = "Camera %d";
+"menu.microphone.slot" = "Microphone %d";
+"menu.camera.refresh_list" = "Refresh Camera List";
+"menu.microphone.refresh_list" = "Refresh Microphone List";
+"common.mirror" = "Mirror";
+"common.capture" = "Capture";
+"quality.high" = "High";
+"quality.low" = "Low";
+"common.level_meter" = "Level Meter";
+"menu.window.minimize" = "Minimize";
+"menu.window.zoom" = "Zoom";
+"menu.window.bring_all_to_front" = "Bring All to Front";
+"menu.help.open_help" = "Cameline Help";
+
+"microphone.default_input" = "Default Input Device";
+"microphone.default_input_with_name" = "Default Input Device (%@)";
+
+"help.save_jpeg_to_desktop" = "Save JPEG to Desktop";
+"help.hide_level_meter" = "Hide Level Meter";
+"help.show_level_meter" = "Show Level Meter";
+"help.preview_quality" = "Preview Quality";
+
+"message.no_cameras_found" = "No cameras found";
+"message.no_microphones_found" = "No microphones found";
+"message.no_camera_connection" = "No connection";
+"message.no_microphone_input" = "No input";
+
+"status.select_camera" = "Select a camera";
+"status.camera_access_checking" = "Checking camera access";
+"status.camera_access_denied" = "Camera access is not allowed";
+"status.camera_access_restricted" = "Camera access is restricted";
+"status.camera_state_unknown" = "Unable to determine camera state";
+"status.disconnected" = "Disconnected";
+"status.unselected" = "Unselected";
+
+"device.position.front" = "Front";
+"device.position.back" = "Back";
+"device.position.external" = "External";
+"device.type.camera" = "Camera";
+"device.type.microphone" = "Microphone";
+"device.type.input" = "Input";
+
+"source.default_microphone_format" = "Default(%@)";
+"window.source_title_format" = "🎥 %@  🎤 %@";
+"window.initial_title_format" = "Camera: %@ / Microphone: %@";
+
+"capture.saved_format" = "Saved %@";
+
+"error.camera_access_not_allowed" = "Camera access is not allowed.";
+"error.camera_not_found" = "Selected camera was not found.";
+"error.camera_not_addable" = "Unable to add this camera to preview.";
+"error.capture_output_not_addable" = "Unable to add capture output.";
+"error.desktop_unavailable" = "Unable to find Desktop save location.";
+"error.output_unavailable" = "Capture output is unavailable.";
+"error.jpeg_data_unavailable" = "Unable to create JPEG data.";

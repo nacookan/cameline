@@ -1,0 +1,13 @@
+# Build artifacts
+build/
+.build/
+DerivedData/
+
+# Xcode user-specific files
+xcuserdata/
+*.xcuserstate
+*.xccheckout
+*.xcscmblueprint
+
+# macOS metadata
+.DS_Store

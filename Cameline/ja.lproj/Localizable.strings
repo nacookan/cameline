@@ -1,0 +1,70 @@
+"menu.file" = "ファイル";
+"menu.view" = "表示";
+"menu.camera" = "カメラ";
+"menu.microphone" = "マイク";
+"menu.window" = "ウィンドウ";
+"menu.help" = "ヘルプ";
+
+"menu.app.about" = "Camelineについて";
+"menu.app.quit" = "Camelineを終了";
+"menu.file.new_window" = "新規ウィンドウ";
+"menu.file.close_window" = "閉じる";
+"menu.view.hide_device_list" = "デバイスリストを隠す";
+"menu.view.show_device_list" = "デバイスリストを表示";
+
+"common.off" = "OFF";
+"menu.camera.slot" = "カメラ %d";
+"menu.microphone.slot" = "マイク %d";
+"menu.camera.refresh_list" = "カメラ一覧を更新";
+"menu.microphone.refresh_list" = "マイク一覧を更新";
+"common.mirror" = "左右反転";
+"common.capture" = "撮影";
+"quality.high" = "高画質";
+"quality.low" = "低画質";
+"common.level_meter" = "レベルメーター";
+"menu.window.minimize" = "しまう";
+"menu.window.zoom" = "ズーム";
+"menu.window.bring_all_to_front" = "すべてを手前に移動";
+"menu.help.open_help" = "Camelineヘルプ";
+
+"microphone.default_input" = "規定の入力デバイス";
+"microphone.default_input_with_name" = "規定の入力デバイス (%@)";
+
+"help.save_jpeg_to_desktop" = "JPEGをデスクトップに保存";
+"help.hide_level_meter" = "レベルメーターを非表示";
+"help.show_level_meter" = "レベルメーターを表示";
+"help.preview_quality" = "プレビュー画質";
+
+"message.no_cameras_found" = "カメラが見つかりません";
+"message.no_microphones_found" = "マイクが見つかりません";
+"message.no_camera_connection" = "接続しない";
+"message.no_microphone_input" = "入力しない";
+
+"status.select_camera" = "カメラを選択してください";
+"status.camera_access_checking" = "カメラへのアクセスを確認中";
+"status.camera_access_denied" = "カメラへのアクセスが許可されていません";
+"status.camera_access_restricted" = "カメラへのアクセスが制限されています";
+"status.camera_state_unknown" = "カメラの状態を確認できません";
+"status.disconnected" = "未接続";
+"status.unselected" = "未選択";
+
+"device.position.front" = "前面";
+"device.position.back" = "背面";
+"device.position.external" = "外部";
+"device.type.camera" = "カメラ";
+"device.type.microphone" = "マイク";
+"device.type.input" = "入力";
+
+"source.default_microphone_format" = "規定(%@)";
+"window.source_title_format" = "🎥 %@  🎤 %@";
+"window.initial_title_format" = "カメラ: %@ / マイク: %@";
+
+"capture.saved_format" = "%@ を保存しました";
+
+"error.camera_access_not_allowed" = "カメラへのアクセスが許可されていません。";
+"error.camera_not_found" = "選択したカメラが見つかりません。";
+"error.camera_not_addable" = "このカメラをプレビューに追加できません。";
+"error.capture_output_not_addable" = "撮影出力を追加できません。";
+"error.desktop_unavailable" = "デスクトップの保存先を取得できません。";
+"error.output_unavailable" = "撮影出力を使用できません。";
+"error.jpeg_data_unavailable" = "JPEGデータを作成できませんでした。";
