@@ -66,13 +66,20 @@ final class CamelineViewModel: NSObject, ObservableObject, AVCaptureAudioDataOut
             guard isLevelMeterEnabled != oldValue else { return }
             persistIsLevelMeterEnabled(isLevelMeterEnabled)
             if !isLevelMeterEnabled {
+                if isDemo { stopDemoAudioTimer() }
                 setAudioLevels([])
             } else if !isMicrophoneOff {
-                setAudioLevels([0])
+                if isDemo {
+                    startDemoAudioTimer()
+                } else {
+                    setAudioLevels([0])
+                }
             }
             notifyMenuNeedsUpdate()
         }
     }
+
+    let isDemo: Bool
 
     let session = AVCaptureSession()
 
@@ -100,6 +107,8 @@ final class CamelineViewModel: NSObject, ObservableObject, AVCaptureAudioDataOut
     private let audioMeterUpdateStride = 1
     private var currentVideoInput: AVCaptureDeviceInput?
     private var currentAudioInput: AVCaptureDeviceInput?
+    private var demoAudioTimer: Timer?
+    private var demoAudioPhase: Float = 0
     private var audioMeterUpdateCounter = 0
     private var lastAudioMeterPublishUptime: TimeInterval = 0
     private var notificationObservers: [NSObjectProtocol] = []
@@ -122,7 +131,8 @@ final class CamelineViewModel: NSObject, ObservableObject, AVCaptureAudioDataOut
     }
 
     var defaultMicrophoneName: String {
-        defaultMicrophoneDevice?.localizedName ?? L10n.text("status.disconnected")
+        if isDemo { return DemoMode.microphones[0].name }
+        return defaultMicrophoneDevice?.localizedName ?? L10n.text("status.disconnected")
     }
 
     var selectedCamera: CameraInfo? {
@@ -158,31 +168,40 @@ final class CamelineViewModel: NSObject, ObservableObject, AVCaptureAudioDataOut
     }
 
     var shouldShowPreview: Bool {
-        cameraAccessState == .authorized && !isCameraOff && selectedCamera != nil
+        if isDemo { return !isCameraOff && selectedCamera != nil }
+        return cameraAccessState == .authorized && !isCameraOff && selectedCamera != nil
     }
 
     var shouldShowLevelMeter: Bool {
-        isLevelMeterEnabled && !isMicrophoneOff && microphoneAccessState == .authorized
+        if isDemo { return isLevelMeterEnabled && !isMicrophoneOff }
+        return isLevelMeterEnabled && !isMicrophoneOff && microphoneAccessState == .authorized
     }
 
     var canCapturePhoto: Bool {
-        shouldShowPreview && !isCapturingPhoto
+        if isDemo { return false }
+        return shouldShowPreview && !isCapturingPhoto
     }
 
     override init() {
+        isDemo = DemoMode.isEnabled
         super.init()
-        restorePersistedPreferences()
-        restorePersistedDeviceSelections()
-        observeDeviceChanges()
-        updateVideoAccessState()
-        updateMicrophoneAccessState()
-        requestCameraAccessIfNeeded()
-        requestMicrophoneAccessIfNeeded()
-        refreshCameras()
-        refreshMicrophones()
+        if isDemo {
+            setupDemo()
+        } else {
+            restorePersistedPreferences()
+            restorePersistedDeviceSelections()
+            observeDeviceChanges()
+            updateVideoAccessState()
+            updateMicrophoneAccessState()
+            requestCameraAccessIfNeeded()
+            requestMicrophoneAccessIfNeeded()
+            refreshCameras()
+            refreshMicrophones()
+        }
     }
 
     deinit {
+        demoAudioTimer?.invalidate()
         notificationObservers.forEach(NotificationCenter.default.removeObserver)
 
         videoSessionQueue.async { [session] in
@@ -200,6 +219,7 @@ final class CamelineViewModel: NSObject, ObservableObject, AVCaptureAudioDataOut
     }
 
     func refreshCameras() {
+        guard !isDemo else { return }
         let discoverySession = AVCaptureDevice.DiscoverySession(
             deviceTypes: [
                 .external,
@@ -245,6 +265,7 @@ final class CamelineViewModel: NSObject, ObservableObject, AVCaptureAudioDataOut
     }
 
     func refreshMicrophones() {
+        guard !isDemo else { return }
         let discoverySession = AVCaptureDevice.DiscoverySession(
             deviceTypes: [.microphone],
             mediaType: .audio,
@@ -515,6 +536,7 @@ final class CamelineViewModel: NSObject, ObservableObject, AVCaptureAudioDataOut
     }
 
     private func configureVideoSession(for cameraID: String) {
+        guard !isDemo else { return }
         guard AVCaptureDevice.authorizationStatus(for: .video) == .authorized else {
             stopVideoSession()
             return
@@ -579,6 +601,15 @@ final class CamelineViewModel: NSObject, ObservableObject, AVCaptureAudioDataOut
     }
 
     private func configureAudioSession(for microphoneID: String) {
+        if isDemo {
+            if microphoneID == Self.offMicrophoneID || microphoneID.isEmpty {
+                stopDemoAudioTimer()
+                setAudioLevels([])
+            } else if isLevelMeterEnabled {
+                startDemoAudioTimer()
+            }
+            return
+        }
         guard AVCaptureDevice.authorizationStatus(for: .audio) == .authorized else {
             stopAudioSession()
             return
@@ -848,11 +879,13 @@ final class CamelineViewModel: NSObject, ObservableObject, AVCaptureAudioDataOut
     }
 
     private func persistSelectedCameraID(_ id: String) {
+        guard !isDemo else { return }
         let persisted = normalizePersistedCameraID(id)
         UserDefaults.standard.set(persisted, forKey: DefaultsKey.selectedCameraID)
     }
 
     private func persistSelectedMicrophoneID(_ id: String) {
+        guard !isDemo else { return }
         let persisted = normalizePersistedMicrophoneID(id)
         UserDefaults.standard.set(persisted, forKey: DefaultsKey.selectedMicrophoneID)
     }
@@ -888,6 +921,31 @@ final class CamelineViewModel: NSObject, ObservableObject, AVCaptureAudioDataOut
             return Self.offMicrophoneID
         }
         return rawID
+    }
+
+    private func setupDemo() {
+        cameraAccessState = .authorized
+        microphoneAccessState = .authorized
+        cameras = DemoMode.cameras
+        microphones = DemoMode.microphones
+        selectedCameraID = DemoMode.cameras[0].id
+        selectedMicrophoneID = DemoMode.microphones[0].id
+    }
+
+    private func startDemoAudioTimer() {
+        demoAudioTimer?.invalidate()
+        demoAudioTimer = Timer.scheduledTimer(withTimeInterval: 1.0 / 20.0, repeats: true) { [weak self] _ in
+            guard let self else { return }
+            self.demoAudioPhase += 0.12
+            let primary = 0.75 + sin(self.demoAudioPhase) * 0.05
+            let secondary = 0.72 + cos(self.demoAudioPhase * 0.73) * 0.04
+            self.audioLevelsStream.send([primary, secondary])
+        }
+    }
+
+    private func stopDemoAudioTimer() {
+        demoAudioTimer?.invalidate()
+        demoAudioTimer = nil
     }
 
     private func publishError(_ message: String?) {

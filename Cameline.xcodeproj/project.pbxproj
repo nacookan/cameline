@@ -19,6 +19,7 @@
 		1A2B3C4D5E6F700000000125 /* DeviceRowViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C4D5E6F700000000025 /* DeviceRowViews.swift */; };
 		1A2B3C4D5E6F700000000126 /* PreviewPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C4D5E6F700000000026 /* PreviewPanelView.swift */; };
 		1A2B3C4D5E6F700000000127 /* AppKitBridges.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C4D5E6F700000000027 /* AppKitBridges.swift */; };
+		1A2B3C4D5E6F700000000128 /* DemoMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C4D5E6F700000000028 /* DemoMode.swift */; };
 		1A2B3C4D5E6F700000000105 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1A2B3C4D5E6F700000000007 /* Assets.xcassets */; };
 		1A2B3C4D5E6F700000000106 /* ../README.md in Resources */ = {isa = PBXBuildFile; fileRef = 1A2B3C4D5E6F700000000008 /* ../README.md */; };
 		1A2B3C4D5E6F700000000108 /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C4D5E6F70000000000A /* L10n.swift */; };
@@ -39,6 +40,7 @@
 		1A2B3C4D5E6F700000000025 /* DeviceRowViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceRowViews.swift; sourceTree = "<group>"; };
 		1A2B3C4D5E6F700000000026 /* PreviewPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewPanelView.swift; sourceTree = "<group>"; };
 		1A2B3C4D5E6F700000000027 /* AppKitBridges.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppKitBridges.swift; sourceTree = "<group>"; };
+		1A2B3C4D5E6F700000000028 /* DemoMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoMode.swift; sourceTree = "<group>"; };
 		1A2B3C4D5E6F700000000005 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		1A2B3C4D5E6F700000000006 /* Cameline.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Cameline.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		1A2B3C4D5E6F700000000007 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -79,6 +81,7 @@
 				1A2B3C4D5E6F700000000025 /* DeviceRowViews.swift */,
 				1A2B3C4D5E6F700000000026 /* PreviewPanelView.swift */,
 				1A2B3C4D5E6F700000000027 /* AppKitBridges.swift */,
+				1A2B3C4D5E6F700000000028 /* DemoMode.swift */,
 				1A2B3C4D5E6F700000000003 /* CamelineViewModel.swift */,
 				1A2B3C4D5E6F700000000020 /* Models.swift */,
 				1A2B3C4D5E6F700000000021 /* PhotoCapture.swift */,
@@ -182,6 +185,7 @@
 				1A2B3C4D5E6F700000000125 /* DeviceRowViews.swift in Sources */,
 				1A2B3C4D5E6F700000000126 /* PreviewPanelView.swift in Sources */,
 				1A2B3C4D5E6F700000000127 /* AppKitBridges.swift in Sources */,
+				1A2B3C4D5E6F700000000128 /* DemoMode.swift in Sources */,
 				1A2B3C4D5E6F700000000103 /* CamelineViewModel.swift in Sources */,
 				1A2B3C4D5E6F700000000120 /* Models.swift in Sources */,
 				1A2B3C4D5E6F700000000121 /* PhotoCapture.swift in Sources */,

@@ -5,6 +5,12 @@ import SwiftUI
 struct CamelineApp: App {
     @NSApplicationDelegateAdaptor(CamelineAppDelegate.self) private var appDelegate
 
+    init() {
+        if CommandLine.arguments.contains("--demo") {
+            DemoMode.isEnabled = true
+        }
+    }
+
     var body: some Scene {
         WindowGroup("Cameline", id: "main") {
             CamelineWindowRoot()

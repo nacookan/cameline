@@ -1,3 +1,4 @@
+import AppKit
 import Combine
 import SwiftUI
 
@@ -9,19 +10,36 @@ struct PreviewPanel: View {
         ZStack {
             Color.black
 
-            CameraPreviewView(
-                session: viewModel.session,
-                isMirrored: viewModel.isMirrored,
-                trackingKey: "\(viewModel.selectedCameraID)|\(viewModel.quality.rawValue)"
-            ) { nextRect in
-                let normalizedRect = nextRect.standardized
-                guard normalizedRect.width.isFinite,
-                      normalizedRect.height.isFinite else {
-                    return
+            if viewModel.isDemo {
+                if viewModel.shouldShowPreview {
+                    GeometryReader { geo in
+                        Image("DemoPreview")
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                            .scaleEffect(x: viewModel.isMirrored ? -1 : 1, y: 1)
+                            .frame(width: geo.size.width, height: geo.size.height)
+                            .background(
+                                Color.clear.task(id: geo.size) {
+                                    previewVideoRect = demoFitRect(in: geo.size)
+                                }
+                            )
+                    }
                 }
-                previewVideoRect = normalizedRect
-            }
+            } else {
+                CameraPreviewView(
+                    session: viewModel.session,
+                    isMirrored: viewModel.isMirrored,
+                    trackingKey: "\(viewModel.selectedCameraID)|\(viewModel.quality.rawValue)"
+                ) { nextRect in
+                    let normalizedRect = nextRect.standardized
+                    guard normalizedRect.width.isFinite,
+                          normalizedRect.height.isFinite else {
+                        return
+                    }
+                    previewVideoRect = normalizedRect
+                }
                 .opacity(viewModel.shouldShowPreview ? 1 : 0)
+            }
         }
         .overlay(alignment: .center) {
             statusOverlay
@@ -43,6 +61,24 @@ struct PreviewPanel: View {
         }
         .animation(.easeInOut(duration: 0.18), value: viewModel.captureMessage)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    private func demoFitRect(in containerSize: CGSize) -> CGRect {
+        guard let image = NSImage(named: "DemoPreview") else {
+            return CGRect(origin: .zero, size: containerSize)
+        }
+        let w = image.size.width
+        let h = image.size.height
+        guard w > 0, h > 0 else { return CGRect(origin: .zero, size: containerSize) }
+        let scale = min(containerSize.width / w, containerSize.height / h)
+        let fitWidth = w * scale
+        let fitHeight = h * scale
+        return CGRect(
+            x: (containerSize.width - fitWidth) / 2,
+            y: (containerSize.height - fitHeight) / 2,
+            width: fitWidth,
+            height: fitHeight
+        )
     }
 
     @ViewBuilder
