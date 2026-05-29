@@ -34,6 +34,20 @@
 "help.hide_level_meter" = "レベルメーターを非表示";
 "help.show_level_meter" = "レベルメーターを表示";
 "help.preview_quality" = "プレビュー画質";
+"help.device_info" = "デバイス情報";
+
+"specs.unavailable" = "情報を取得できませんでした";
+"specs.resolution" = "解像度";
+"specs.format" = "フォーマット";
+"specs.frame_rate" = "フレームレート";
+"specs.supported_fps" = "対応FPS";
+"specs.supported_formats" = "対応フォーマット数";
+"specs.model_id" = "モデルID";
+"specs.sample_rate" = "サンプルレート";
+"specs.channels" = "チャンネル";
+"specs.mono" = "モノラル";
+"specs.stereo" = "ステレオ";
+"specs.bit_depth" = "ビット深度";
 
 "message.no_cameras_found" = "カメラが見つかりません";
 "message.no_microphones_found" = "マイクが見つかりません";

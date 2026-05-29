@@ -34,6 +34,20 @@
 "help.hide_level_meter" = "Hide Level Meter";
 "help.show_level_meter" = "Show Level Meter";
 "help.preview_quality" = "Preview Quality";
+"help.device_info" = "Device Info";
+
+"specs.unavailable" = "No information available";
+"specs.resolution" = "Resolution";
+"specs.format" = "Format";
+"specs.frame_rate" = "Frame Rate";
+"specs.supported_fps" = "Supported FPS";
+"specs.supported_formats" = "Supported Formats";
+"specs.model_id" = "Model ID";
+"specs.sample_rate" = "Sample Rate";
+"specs.channels" = "Channels";
+"specs.mono" = "Mono";
+"specs.stereo" = "Stereo";
+"specs.bit_depth" = "Bit Depth";
 
 "message.no_cameras_found" = "No cameras found";
 "message.no_microphones_found" = "No microphones found";

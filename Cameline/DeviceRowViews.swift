@@ -40,6 +40,7 @@ struct CameraOffRow: View {
 struct CameraRow: View {
     let camera: CameraInfo
     let isSelected: Bool
+    @State private var showingInfo = false
 
     var body: some View {
         HStack(spacing: 10) {
@@ -56,6 +57,23 @@ struct CameraRow: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
+            }
+
+            if isSelected {
+                Spacer(minLength: 4)
+                Button {
+                    showingInfo = true
+                } label: {
+                    Image(systemName: "info.circle")
+                        .font(.system(size: 13))
+                        .foregroundStyle(.secondary)
+                        .frame(width: 20, height: 20)
+                }
+                .buttonStyle(.plain)
+                .help(L10n.text("help.device_info"))
+                .popover(isPresented: $showingInfo, arrowEdge: .trailing) {
+                    CameraSpecsView(cameraID: camera.id)
+                }
             }
         }
         .foregroundStyle(.primary)
@@ -115,6 +133,7 @@ struct MicrophoneOffRow: View {
 struct DefaultMicrophoneRow: View {
     let defaultName: String
     let isSelected: Bool
+    @State private var showingInfo = false
 
     var body: some View {
         HStack(spacing: 10) {
@@ -131,6 +150,23 @@ struct DefaultMicrophoneRow: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
+            }
+
+            if isSelected {
+                Spacer(minLength: 4)
+                Button {
+                    showingInfo = true
+                } label: {
+                    Image(systemName: "info.circle")
+                        .font(.system(size: 13))
+                        .foregroundStyle(.secondary)
+                        .frame(width: 20, height: 20)
+                }
+                .buttonStyle(.plain)
+                .help(L10n.text("help.device_info"))
+                .popover(isPresented: $showingInfo, arrowEdge: .trailing) {
+                    MicrophoneSpecsView(source: .systemDefault)
+                }
             }
         }
         .foregroundStyle(.primary)
@@ -153,6 +189,7 @@ struct DefaultMicrophoneRow: View {
 struct MicrophoneRow: View {
     let microphone: MicrophoneInfo
     let isSelected: Bool
+    @State private var showingInfo = false
 
     var body: some View {
         HStack(spacing: 10) {
@@ -169,6 +206,23 @@ struct MicrophoneRow: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
+            }
+
+            if isSelected {
+                Spacer(minLength: 4)
+                Button {
+                    showingInfo = true
+                } label: {
+                    Image(systemName: "info.circle")
+                        .font(.system(size: 13))
+                        .foregroundStyle(.secondary)
+                        .frame(width: 20, height: 20)
+                }
+                .buttonStyle(.plain)
+                .help(L10n.text("help.device_info"))
+                .popover(isPresented: $showingInfo, arrowEdge: .trailing) {
+                    MicrophoneSpecsView(source: .uniqueID(microphone.id))
+                }
             }
         }
         .foregroundStyle(.primary)
